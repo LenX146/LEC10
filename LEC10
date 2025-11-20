@@ -1,0 +1,119 @@
+#include <iostream>
+#include <vector>
+#include <cstdlib>
+#include <ctime>
+#include <algorithm>
+
+using namespace std;
+
+vector<int> generateNumbers() {
+    vector<int> numbers;
+    srand(time(0)); 
+
+    while (numbers.size() < 3) {
+        int num = rand() % 10 + 1; 
+        if (find(numbers.begin(), numbers.end(), num) == numbers.end()) {
+            numbers.push_back(num);
+        }
+    }
+
+    return numbers;
+}
+
+void showMenu() {
+    cout << "=== УГАДАЙКА ===" << endl;
+    cout << "1. Начать игру" << endl;
+    cout << "2. Выйти" << endl;
+    cout << "Выберите пункт: ";
+}
+
+void startGame() {
+    vector<int> numbersToGuess = generateNumbers();
+    vector<int> guessedNumbers;
+    int attempts = 5;
+    int correctGuesses = 0;
+
+    cout << "\n=== НАЧАЛО ИГРЫ ===" << endl;
+
+    while (attempts > 0 && correctGuesses < 3) {
+       
+        cout << "[ + ] Угаданных чисел: [ " << correctGuesses << " / 3 ]" << endl;
+        cout << "[ + ] Попыток: [ " << attempts << " ]" << endl;
+        cout << endl;
+
+        int guess;
+        cout << "[ > ] Угадать число: ";
+        cin >> guess;
+
+        if (guess < 1 || guess > 10) {
+            cout << "[ ! ] Ошибка! Число должно быть от 1 до 10. Попробуйте снова." << endl;
+            cout << endl;
+            continue;
+        }
+
+        if (find(numbersToGuess.begin(), numbersToGuess.end(), guess) != numbersToGuess.end()) {
+            
+            if (find(guessedNumbers.begin(), guessedNumbers.end(), guess) == guessedNumbers.end()) {
+                cout << "[ + ] Вы угадали число!" << endl;
+                correctGuesses++;
+                guessedNumbers.push_back(guess);
+            }
+            else {
+                cout << "[ ! ] Вы уже угадали это число ранее!" << endl;
+            }
+        }
+        else {
+            cout << "[ - ] Вы не угадали число!" << endl;
+        }
+
+        attempts--;
+        cout << endl;
+    }
+
+    if (correctGuesses == 3) {
+        cout << "=== ПОБЕДА! ===" << endl;
+        cout << "Поздравляем! Вы угадали все 3 числа!" << endl;
+        cout << "Загаданные числа были: ";
+        for (int num : numbersToGuess) {
+            cout << num << " ";
+        }
+        cout << endl;
+    }
+    else {
+        cout << "=== ПРОИГРЫШ ===" << endl;
+        cout << "К сожалению, вы не угадали все числа." << endl;
+        cout << "Загаданные числа были: ";
+        for (int num : numbersToGuess) {
+            cout << num << " ";
+        }
+        cout << endl;
+    }
+
+    cout << endl;
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian"); 
+
+    int choice;
+
+    do {
+        showMenu();
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            startGame();
+            break;
+        case 2:
+            cout << "Выход из программы. До свидания!" << endl;
+            break;
+        default:
+            cout << "Неверный выбор! Попробуйте снова." << endl;
+            break;
+        }
+
+    } while (choice != 2);
+
+    return 0;
+}
